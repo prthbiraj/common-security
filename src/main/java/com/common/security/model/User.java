@@ -32,6 +32,7 @@ public class User {
     private boolean enabled = true;
     private boolean mfaEnabled = false;
     private String password;
+    private String mfaSecret;
 
     @OneToMany(mappedBy="user", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<MfaSecret> mfaSecrets = new ArrayList<>();
@@ -41,4 +42,5 @@ public class User {
             joinColumns = @JoinColumn(name = "user_id"),
             inverseJoinColumns = @JoinColumn(name = "role_id"))
     private Set<Role> roles = new HashSet<>();
+
 }

@@ -1,30 +1,23 @@
+
 package com.common.security.dto;
 
-import lombok.*;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+import java.util.Set;
 
 @Data
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
 public class AuthResponse {
-    private String token;
-    private String sessionId;
-    private boolean mfaRequired;
-    private String mfaSessionToken;
-
-    public static AuthResponse success(String token, String sessionId) {
-        AuthResponse res = new AuthResponse();
-        res.token = token;
-        res.sessionId = sessionId;
-        res.mfaRequired = false;
-        return res;
-    }
-
-    public static AuthResponse mfaRequired(String mfaSessionToken) {
-        AuthResponse res = new AuthResponse();
-        res.mfaRequired = true;
-        res.mfaSessionToken = mfaSessionToken;
-        return res;
-    }
+    private String token; // JWT token if authentication is complete
+    private String mfaSessionToken; // Token for MFA verification step
+    private boolean mfaRequired; // Flag to indicate if MFA is needed
+    private String userId; // User ID, useful for MFA verification
+    private Set<String> roles; // User roles
+    private Set<String> permissions; // User permissions
+    // You might add more user details here if needed for the frontend
 }
-

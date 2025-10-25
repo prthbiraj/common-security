@@ -15,9 +15,9 @@ import java.util.Date;
 
 @Component
 public class JwtUtil {
-    @Value("${app.jwt.secret}")
+    @Value("${jwt.secret}")
     private static String secret;
-    @Value("${app.jwt.expiration-ms}")
+    @Value("${jwt.expiration}")
     private long expirationMs;
 
     public String generateToken(User user) {
